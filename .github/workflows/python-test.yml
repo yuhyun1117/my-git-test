@@ -1,0 +1,21 @@
+name: Python Test
+
+on:
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 코드 내려받기
+        uses: actions/checkout@v5
+
+      - name: Python 설치
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: test_prime.py 테스트 실행
+        run: python -m unittest -v test_prime.py
